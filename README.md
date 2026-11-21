@@ -34,6 +34,12 @@ Inicio · Obras (filtros + ficha de caso: desafío → idea → proceso → resu
 - Chat con ChatGPT con historial y botón «Crear artículo con esto».
 - Consultas: pestañas por estado, cambio de estado en la tabla, WhatsApp/email en un clic y exportación CSV.
 - Ajustes: contacto, redes, Calendly, opciones del formulario, analítica, SEO, clave de OpenAI (guardada cifrada).
+- **Todo el texto del sitio es editable**: lo dinámico en sus secciones, los textos de cada página en «Textos de las páginas» y los fijos (botones, menú, pie, formulario, avisos) en «Textos de la interfaz», en ES y PT. Esa lista se arma sola leyendo las vistas: cualquier `__('…')` nuevo aparece ahí.
+- **Usuarios con roles**:
+  - *Administrador*: todo.
+  - *Editor*: solo carga contenido (obras, galería, novedades, prensa, clientes, testimonios y chat con IA). No ve ajustes, textos de páginas, portada, inicio, servicios, preguntas frecuentes, consultas ni usuarios, y no puede abrirlos aunque escriba la URL.
+  - Cada usuario se puede desactivar sin borrarlo.
+  - Nadie puede quitarse su propio rol de administrador ni desactivarse.
 
 ## Desarrollo local (Docker)
 
@@ -73,7 +79,9 @@ Requisitos del plan: **PHP 8.3 o superior**, MySQL, acceso SSH (Premium/Business
 6. Activar **SSL** en hPanel y forzar HTTPS.
 7. **Cron** (opcional, recomendado): en hPanel › Avanzado › Cron, cada minuto: `cd ~/asylum && php artisan schedule:run >> /dev/null 2>&1`.
 
-En cada actualización: `git pull` (o subir archivos) → `composer install --no-dev -o` → `php artisan migrate --force` → `php artisan optimize`.
+En cada actualización: `git pull` (o subir archivos) → `composer install --no-dev -o` → subir `public/build` → `php artisan migrate --force` → `php artisan optimize` → `php artisan filament:optimize`.
+
+> No uses `composer install --no-scripts`: se saltea `filament:upgrade`, que publica los JS/CSS del panel (`public/js|css|fonts/filament`, fuera de git). Sin ellos el login aparece sin texto en el botón. Si pasa, corré `php artisan filament:assets`.
 
 ## Pendientes del brief (también en el escritorio del back office)
 

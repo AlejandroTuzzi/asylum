@@ -6,6 +6,7 @@ use App\Filament\Pages\AiChat;
 use App\Filament\Pages\Settings\HeroSettings;
 use App\Filament\Resources\Articles\ArticleResource;
 use App\Filament\Resources\GalleryItems\GalleryItemResource;
+use App\Filament\Resources\PressItems\PressItemResource;
 use App\Filament\Resources\Works\WorkResource;
 use App\Models\Article;
 use App\Models\GalleryItem;
@@ -26,16 +27,23 @@ class QuickActions extends Widget
 
     protected function getViewData(): array
     {
+        $isAdmin = (bool) auth()->user()?->isAdmin();
+
+        $actions = [
+            ['label' => 'Nueva obra', 'icon' => 'heroicon-o-paint-brush', 'url' => WorkResource::getUrl('create')],
+            ['label' => 'Escribir artículo con IA', 'icon' => 'heroicon-o-sparkles', 'url' => ArticleResource::getUrl('create')],
+            ['label' => 'Subir fotos a la galería', 'icon' => 'heroicon-o-photo', 'url' => GalleryItemResource::getUrl()],
+            $isAdmin
+                ? ['label' => 'Cambiar la portada', 'icon' => 'heroicon-o-film', 'url' => HeroSettings::getUrl()]
+                : ['label' => 'Cargar nota de prensa', 'icon' => 'heroicon-o-megaphone', 'url' => PressItemResource::getUrl()],
+            ['label' => 'Chat con ChatGPT', 'icon' => 'heroicon-o-chat-bubble-left-right', 'url' => AiChat::getUrl()],
+            ['label' => 'Ver el sitio', 'icon' => 'heroicon-o-arrow-top-right-on-square', 'url' => url('/'), 'external' => true],
+        ];
+
         return [
-            'actions' => [
-                ['label' => 'Nueva obra', 'icon' => 'heroicon-o-paint-brush', 'url' => WorkResource::getUrl('create')],
-                ['label' => 'Escribir artículo con IA', 'icon' => 'heroicon-o-sparkles', 'url' => ArticleResource::getUrl('create')],
-                ['label' => 'Subir fotos a la galería', 'icon' => 'heroicon-o-photo', 'url' => GalleryItemResource::getUrl()],
-                ['label' => 'Cambiar la portada', 'icon' => 'heroicon-o-film', 'url' => HeroSettings::getUrl()],
-                ['label' => 'Chat con ChatGPT', 'icon' => 'heroicon-o-chat-bubble-left-right', 'url' => AiChat::getUrl()],
-                ['label' => 'Ver el sitio', 'icon' => 'heroicon-o-arrow-top-right-on-square', 'url' => url('/'), 'external' => true],
-            ],
-            'checklist' => $this->checklist(),
+            'actions' => $actions,
+            // La lista de pendientes apunta a ajustes: solo la ven los administradores.
+            'checklist' => $isAdmin ? $this->checklist() : [],
         ];
     }
 

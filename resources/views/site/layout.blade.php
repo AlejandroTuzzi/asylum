@@ -15,7 +15,7 @@
         'email' => setting('general.email'),
         'telephone' => setting('general.whatsapp'),
         'foundingDate' => '2019',
-        'founder' => ['@type' => 'Person', 'name' => 'Lucas «Asylum» Bertone'],
+        'founder' => ['@type' => 'Person', 'name' => __('Lucas «Asylum» Bertone')],
         'areaServed' => array_values(array_filter([
             ...collect(setting('general.cities', []))->map(fn ($c) => ['@type' => 'City', 'name' => $c])->all(),
             ['@type' => 'State', 'name' => 'Córdoba, Argentina'],

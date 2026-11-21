@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Support\Seo;
 use App\Support\Settings;
+use App\Support\Translation\OverridableLoader;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -18,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->singleton(Settings::class);
         $this->app->scoped(Seo::class);
+
+        // Los textos fijos del sitio se pueden editar desde el back office («Textos de la interfaz»).
+        $this->app->extend('translation.loader', fn (Loader $loader) => new OverridableLoader($loader));
     }
 
     public function boot(): void

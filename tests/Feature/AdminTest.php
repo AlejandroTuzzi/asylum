@@ -32,7 +32,7 @@ class AdminTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->admin = User::factory()->create();
+        $this->admin = User::factory()->admin()->create();
         $this->actingAs($this->admin);
     }
 
@@ -46,7 +46,7 @@ class AdminTest extends TestCase
             '/admin/asistente', '/admin/obras', '/admin/obras/create', "/admin/obras/{$work->id}/edit", '/admin/galeria',
             '/admin/novedades', '/admin/novedades/create', "/admin/novedades/{$article->id}/edit", '/admin/servicios',
             '/admin/preguntas-frecuentes', '/admin/prensa', '/admin/clientes', '/admin/testimonios', '/admin/consultas',
-            "/admin/consultas/{$lead->id}/edit", '/admin/usuarios'] as $url) {
+            "/admin/consultas/{$lead->id}/edit", '/admin/usuarios', '/admin/textos-interfaz'] as $url) {
             $this->assertSame(200, $this->get($url)->status(), "Falla: {$url}");
         }
     }

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Services;
 
+use App\Filament\Concerns\AdminOnlyResource;
 use App\Filament\Resources\Services\Pages\ManageServices;
 use App\Filament\Support\Fields;
 use App\Models\Service;
@@ -22,6 +23,8 @@ use UnitEnum;
 
 class ServiceResource extends Resource
 {
+    use AdminOnlyResource;
+
     protected static ?string $model = Service::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;

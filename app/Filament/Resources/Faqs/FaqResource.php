@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Faqs;
 
+use App\Filament\Concerns\AdminOnlyResource;
 use App\Filament\Resources\Faqs\Pages\ManageFaqs;
 use App\Filament\Support\Fields;
 use App\Models\Faq;
@@ -21,6 +22,8 @@ use UnitEnum;
 
 class FaqResource extends Resource
 {
+    use AdminOnlyResource;
+
     protected static ?string $model = Faq::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedQuestionMarkCircle;

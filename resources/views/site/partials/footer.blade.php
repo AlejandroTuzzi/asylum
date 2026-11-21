@@ -63,7 +63,7 @@
     </div>
 
     <div class="container-site flex flex-col gap-3 border-t border-paper/10 py-6 text-sm text-paper/50 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {{ date('Y') }} Asylum Murales · Lucas «Asylum» Bertone</p>
+        <p>© {{ date('Y') }} {{ __('Asylum Murales') }} · {{ __('Lucas «Asylum» Bertone') }}</p>
         @if (st('general.service_area'))
             <p class="inline-flex items-center gap-2"><x-ico name="pin" class="size-4" /> {{ st('general.service_area') }}</p>
         @endif

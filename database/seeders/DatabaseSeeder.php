@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
 
         $user = User::firstOrNew(['email' => $email]);
         if (! $user->exists) {
-            $user->fill(['name' => 'Administrador', 'password' => $password])->save();
+            $user->fill(['name' => 'Administrador', 'password' => $password, 'role' => User::ROLE_ADMIN])->save();
             $this->command?->warn("Usuario del back office: {$email} / {$password}  (cambiá la contraseña al entrar)");
         }
 

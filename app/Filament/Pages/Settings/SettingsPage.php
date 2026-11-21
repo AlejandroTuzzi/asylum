@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages\Settings;
 
+use App\Filament\Concerns\AdminOnlyPage;
 use App\Support\Settings;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
@@ -18,6 +19,8 @@ use Illuminate\Support\Facades\Cache;
  */
 abstract class SettingsPage extends Page
 {
+    use AdminOnlyPage;
+
     /** @var array<int, string> Grupos de ajustes que edita esta página. */
     protected static array $groups = [];
 

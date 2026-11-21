@@ -1,5 +1,5 @@
 <x-filament-widgets::widget>
-    <div class="am-dash">
+    <div @class(['am-dash', 'am-dash--single' => empty($checklist)])>
         <x-filament::section class="am-dash__actions">
             <x-slot name="heading">Accesos rápidos</x-slot>
             <div class="am-quick">
@@ -12,6 +12,7 @@
             </div>
         </x-filament::section>
 
+        @if (! empty($checklist))
         @php($done = collect($checklist)->where('ok', true)->count())
         <x-filament::section collapsible :collapsed="$done === count($checklist)" class="am-dash__checklist">
             <x-slot name="heading">Pendientes para lanzar ({{ $done }}/{{ count($checklist) }})</x-slot>
@@ -26,5 +27,6 @@
                 @endforeach
             </ul>
         </x-filament::section>
+        @endif
     </div>
 </x-filament-widgets::widget>

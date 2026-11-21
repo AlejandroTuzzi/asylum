@@ -46,6 +46,7 @@
 .am-dash { display: grid; gap: 1.5rem; }
 @media (min-width: 1024px) {
     .am-dash { grid-template-columns: 1.4fr 1fr; }
+    .am-dash.am-dash--single { grid-template-columns: 1fr; }
 }
 .am-quick {
     display: grid;

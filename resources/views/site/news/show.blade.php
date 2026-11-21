@@ -40,9 +40,9 @@
             @endif
 
             <div class="mt-10 flex items-center gap-4 rounded-3xl bg-white p-6">
-                <x-img :path="setting('home.lucas_image') ?? setting('about.portrait')" alt="Lucas «Asylum» Bertone" sizes="56px" class="size-14 shrink-0 rounded-full object-cover" />
+                <x-img :path="setting('home.lucas_image') ?? setting('about.portrait')" :alt="__('Lucas «Asylum» Bertone')" sizes="56px" class="size-14 shrink-0 rounded-full object-cover" />
                 <div>
-                    <p class="font-semibold">Lucas «Asylum» Bertone</p>
+                    <p class="font-semibold">{{ __('Lucas «Asylum» Bertone') }}</p>
                     <p class="text-sm text-muted">{{ __('Artista muralista, dirige Asylum Murales desde 2019.') }}</p>
                 </div>
             </div>

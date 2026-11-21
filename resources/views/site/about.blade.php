@@ -5,7 +5,7 @@
         <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
                 <div class="reveal sticky top-28 aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2">
-                    <x-img :path="setting('about.portrait') ?? setting('home.lucas_image')" alt="Lucas «Asylum» Bertone" eager sizes="(min-width: 1024px) 40vw, 100vw" class="absolute inset-0 size-full object-cover" />
+                    <x-img :path="setting('about.portrait') ?? setting('home.lucas_image')" :alt="__('Lucas «Asylum» Bertone')" eager sizes="(min-width: 1024px) 40vw, 100vw" class="absolute inset-0 size-full object-cover" />
                 </div>
             </div>
             <div class="lg:col-span-7">
@@ -14,7 +14,7 @@
                 <div class="prose-site reveal mt-10 text-xl" style="--delay: 120ms">
                     {!! st('about.story') !!}
                 </div>
-                <p class="mt-8 font-semibold">— Lucas «Asylum» Bertone</p>
+                <p class="mt-8 font-semibold">— {{ __('Lucas «Asylum» Bertone') }}</p>
 
                 @if (st('about.collaborators'))
                     <div class="reveal mt-14 rounded-3xl border border-line p-8">

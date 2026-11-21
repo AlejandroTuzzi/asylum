@@ -18,6 +18,11 @@ class LatestLeads extends TableWidget
 
     protected static ?string $heading = 'Últimas consultas';
 
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->isAdmin();
+    }
+
     public function table(Table $table): Table
     {
         return $table

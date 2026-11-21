@@ -3,10 +3,10 @@
     <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div class="reveal relative">
             <div class="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-                <x-img :path="setting('home.lucas_image') ?? setting('about.portrait')" alt="Lucas «Asylum» Bertone" sizes="(min-width: 1024px) 45vw, 100vw" class="absolute inset-0 size-full object-cover" />
+                <x-img :path="setting('home.lucas_image') ?? setting('about.portrait')" :alt="__('Lucas «Asylum» Bertone')" sizes="(min-width: 1024px) 45vw, 100vw" class="absolute inset-0 size-full object-cover" />
             </div>
             <p class="absolute -right-3 -bottom-5 rotate-[-4deg] rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper shadow-xl sm:-right-6">
-                Lucas «Asylum» Bertone
+                {{ __('Lucas «Asylum» Bertone') }}
             </p>
         </div>
         <div>
