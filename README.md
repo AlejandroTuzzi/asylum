@@ -79,9 +79,18 @@ Requisitos del plan: **PHP 8.3 o superior**, MySQL, acceso SSH (Premium/Business
 6. Activar **SSL** en hPanel y forzar HTTPS.
 7. **Cron** (opcional, recomendado): en hPanel › Avanzado › Cron, cada minuto: `cd ~/asylum && php artisan schedule:run >> /dev/null 2>&1`.
 
-En cada actualización: `git pull` (o subir archivos) → `composer install --no-dev -o` → subir `public/build` → `php artisan migrate --force` → `php artisan optimize` → `php artisan filament:optimize`.
+En cada actualización:
 
-> No uses `composer install --no-scripts`: se saltea `filament:upgrade`, que publica los JS/CSS del panel (`public/js|css|fonts/filament`, fuera de git). Sin ellos el login aparece sin texto en el botón. Si pasa, corré `php artisan filament:assets`.
+```bash
+git pull
+composer install --no-dev -o --no-scripts
+php artisan package:discover && php artisan filament:assets
+# subir public/build desde tu máquina
+php artisan migrate --force
+php artisan optimize && php artisan filament:optimize
+```
+
+> Hostinger deshabilita `proc_open`, así que Composer no puede correr sus scripts: por eso va `--no-scripts` y los dos comandos de Artisan a mano. `filament:assets` publica los JS/CSS del panel (`public/js|css|fonts/filament`, fuera de git). Si falta, el login aparece sin texto en el botón.
 
 ## Pendientes del brief (también en el escritorio del back office)
 
