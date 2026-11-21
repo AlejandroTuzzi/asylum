@@ -1,0 +1,25 @@
+# Entorno de desarrollo local (no se usa en producción / Hostinger)
+services:
+  app:
+    image: asylum-php
+    build: docker/php
+    volumes: [".:/var/www", "vendor:/var/www/vendor"]  # vendor en volumen nativo: mucho más rápido en Windows
+    working_dir: /var/www
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    ports: ["8000:8000"]
+    depends_on: [mysql]
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: asylum
+      MYSQL_USER: asylum
+      MYSQL_PASSWORD: asylum
+      MYSQL_ROOT_PASSWORD: root
+    ports: ["3307:3306"]
+    volumes: ["mysql-data:/var/lib/mysql"]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025"]
+volumes:
+  mysql-data:
+  vendor:

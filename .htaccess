@@ -1,0 +1,12 @@
+# Solo para Hostinger compartido cuando el dominio apunta a la carpeta del proyecto
+# (y no se puede apuntar a /public). Manda todo a /public y bloquea el resto.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Nunca exponer archivos sensibles del proyecto
+    # (/storage no se bloquea: es la ruta pública de las imágenes subidas, servida desde public/storage)
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)|artisan|vendor|database|app|config|routes|resources|tests|bootstrap)(/.*)?$ - [F,L,NC]
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>

@@ -1,0 +1,192 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/inter/index.css';
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+@source inline('md:grid-cols-{1,2,3} lg:grid-cols-{1,2,3,4}');
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/*
+ * Asylum Murales — sistema visual
+ * Principio del brief: «La obra es la protagonista: fondos neutros, tipografía sobria y mucho aire».
+ * El acento (--color-accent) se puede cambiar para separar más adelante lo comercial de lo educativo.
+ */
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Archivo Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-paper: #f4f1ec;
+    --color-paper-2: #ebe6de;
+    --color-ink: #141210;
+    --color-ink-2: #2a2622;
+    --color-muted: #6b655d;
+    --color-line: rgb(20 18 16 / 0.12);
+    --color-accent: #e8452c;
+    --color-accent-dark: #c4361f;
+
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+    body {
+        @apply bg-paper text-ink font-sans antialiased;
+        font-feature-settings: 'ss01', 'cv11';
+    }
+    ::selection {
+        @apply bg-accent text-white;
+    }
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-accent;
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+    }
+
+    .display {
+        font-family: var(--font-display);
+        font-stretch: 112%;
+        @apply font-extrabold tracking-[-0.02em] leading-[0.98];
+    }
+    .h-section {
+        font-family: var(--font-display);
+        font-stretch: 108%;
+        @apply text-4xl font-bold leading-[1.02] tracking-[-0.02em] sm:text-5xl lg:text-6xl;
+    }
+    .eyebrow {
+        @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase;
+    }
+    .eyebrow::before {
+        content: '';
+        @apply size-2 rounded-full bg-accent;
+    }
+    .lead {
+        @apply text-lg leading-relaxed text-muted sm:text-xl;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold
+            transition duration-300 ease-out-soft will-change-transform select-none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent {
+        @apply bg-accent text-white shadow-[0_10px_30px_-10px_rgb(232_69_44/0.8)] hover:bg-accent-dark hover:-translate-y-0.5;
+    }
+    .btn-ink {
+        @apply bg-ink text-paper hover:bg-ink-2 hover:-translate-y-0.5;
+    }
+    .btn-ghost {
+        @apply border border-current/25 hover:border-current hover:-translate-y-0.5;
+    }
+    .btn-lg {
+        @apply px-8 py-4 text-base;
+    }
+
+    .link-arrow {
+        @apply inline-flex items-center gap-2 font-semibold underline decoration-accent decoration-2 underline-offset-[6px]
+            transition-all hover:gap-3;
+    }
+
+    .card-work img {
+        @apply transition duration-700 ease-out-soft;
+    }
+    .card-work:hover img {
+        transform: scale(1.04);
+    }
+
+    /* Texto largo (artículos, historia, privacidad) */
+    .prose-site {
+        @apply text-[1.075rem] leading-[1.75] text-ink-2;
+    }
+    .prose-site > * + * { @apply mt-5; }
+    .prose-site h2 {
+        font-family: var(--font-display);
+        @apply mt-12 text-2xl font-bold leading-tight text-ink sm:text-3xl;
+    }
+    .prose-site h3 { @apply mt-8 text-xl font-bold text-ink; }
+    .prose-site a { @apply text-accent underline underline-offset-4; }
+    .prose-site ul { @apply list-disc pl-6 marker:text-accent; }
+    .prose-site ol { @apply list-decimal pl-6 marker:text-accent marker:font-bold; }
+    .prose-site li + li { @apply mt-2; }
+    .prose-site blockquote {
+        @apply border-l-4 border-accent pl-5 text-xl italic text-ink;
+    }
+    .prose-site img { @apply rounded-2xl; }
+    .prose-site strong { @apply font-semibold text-ink; }
+
+    /* Formularios */
+    .field {
+        @apply grid gap-1.5;
+    }
+    .field label {
+        @apply text-sm font-medium text-ink-2;
+    }
+    .input {
+        @apply w-full rounded-xl border border-line bg-white/70 px-4 py-3 text-base text-ink placeholder:text-muted/60
+            transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-accent/15;
+    }
+    .input-error {
+        @apply border-accent;
+    }
+
+    /* Aparición al hacer scroll */
+    .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.9s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
+        transition-delay: var(--delay, 0ms);
+    }
+    .reveal.is-in {
+        opacity: 1;
+        transform: none;
+    }
+    .no-js .reveal { opacity: 1; transform: none; }
+
+    /* Ruido sutil tipo pared */
+    .grain::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.06;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Marquesina de logos */
+    .marquee {
+        mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee__track {
+        animation: marquee 40s linear infinite;
+    }
+    .marquee:hover .marquee__track { animation-play-state: paused; }
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+@keyframes kenburns {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+@keyframes scroll-cue {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+}
