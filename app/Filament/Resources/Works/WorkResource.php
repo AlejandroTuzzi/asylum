@@ -106,8 +106,13 @@ class WorkResource extends Resource
                                 ->hiddenLabel()
                                 ->schema([
                                     Fields::image('image', 'works')->hiddenLabel()->required(),
-                                    TextInput::make('caption.es')->label('Epígrafe (ES)')->placeholder('Boceto'),
+                                    TextInput::make('caption.es')->label('Epígrafe (ES)')->placeholder('Boceto')
+                                        ->helperText('Se ve debajo de la foto.'),
                                     TextInput::make('caption.pt')->label('Legenda (PT)'),
+                                    TextInput::make('alt.es')->label('Texto alternativo (ES)')
+                                        ->placeholder('Ej: Boceto del mural sobre la pared del bar')
+                                        ->helperText('No se ve: lo leen Google y los lectores de pantalla. Vacío = se usa el epígrafe.'),
+                                    TextInput::make('alt.pt')->label('Texto alternativo (PT)'),
                                 ])
                                 ->grid(3)
                                 ->reorderableWithDragAndDrop()
@@ -123,6 +128,10 @@ class WorkResource extends Resource
                             Grid::make(2)->schema([
                                 Fields::videoUrl(),
                                 Fields::orientation('video_orientation'),
+                                TextInput::make('video_title.es')->label('Título del video (ES)')
+                                    ->placeholder('Ej: Así pintamos el mural de Kultur Ensemble')
+                                    ->helperText('No se ve: lo leen Google y los lectores de pantalla. Vacío = «Título de la obra – video».'),
+                                TextInput::make('video_title.pt')->label('Título do vídeo (PT)'),
                             ]),
                         ])->collapsible(),
 
@@ -150,6 +159,10 @@ class WorkResource extends Resource
                     ]),
                     Section::make('Portada')->schema([
                         Fields::image('cover_image', 'works')->hiddenLabel()->required(),
+                        TextInput::make('cover_alt.es')->label('Texto alternativo (ES)')
+                            ->placeholder('Ej: Mural colorido en la fachada del Colegio Corazón de María')
+                            ->helperText('No se ve en pantalla: lo leen Google y los lectores de pantalla. Vacío = «Título – Cliente».'),
+                        TextInput::make('cover_alt.pt')->label('Texto alternativo (PT)'),
                     ]),
                     Section::make('Ficha')->icon(Heroicon::OutlinedClipboardDocumentList)->schema([
                         TextInput::make('client')->label('Cliente'),

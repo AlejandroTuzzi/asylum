@@ -38,6 +38,8 @@ class Work extends Model
             'result' => 'array',
             'quote' => 'array',
             'process_images' => 'array',
+            'cover_alt' => 'array',
+            'video_title' => 'array',
             'credits' => 'array',
             'seo_title' => 'array',
             'seo_description' => 'array',
@@ -45,11 +47,6 @@ class Work extends Model
             'is_published' => 'boolean',
             'client_permission' => 'boolean',
         ];
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 
     public function service(): BelongsTo
@@ -80,9 +77,28 @@ class Work extends Model
         return collect([$this->client, $place, $this->year])->filter()->implode(' · ');
     }
 
+    /** Texto alternativo de la portada: el cargado o, si falta, «Título – Cliente». */
+    public function coverAlt(): string
+    {
+        return $this->tr('cover_alt') ?: trim($this->tr('title') . ($this->client ? ' – ' . $this->client : ''));
+    }
+
+    /** Texto alternativo de una foto de proceso: alt → epígrafe → título de la obra. */
+    public function processImageAlt(array $photo): string
+    {
+        return localized($photo['alt'] ?? null) ?: (localized($photo['caption'] ?? null) ?: (string) $this->tr('title'));
+    }
+
+    /** Título accesible del video (lo leen los lectores de pantalla y Google). */
+    public function videoTitle(): string
+    {
+        return $this->tr('video_title') ?: trim($this->tr('title') . ' – video');
+    }
+
     public function url(?string $locale = null): string
     {
-        return lroute('works.show', $this, $locale);
+        // La URL pública usa el slug ({work:slug}); el back office usa el id (clave por defecto).
+        return lroute('works.show', ['work' => $this->slug], $locale);
     }
 
     /** Obras relacionadas: mismo servicio o mismo tipo de cliente. */

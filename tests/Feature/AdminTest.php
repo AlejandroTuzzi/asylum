@@ -51,6 +51,21 @@ class AdminTest extends TestCase
         }
     }
 
+    /** Los enlaces que arma el listado (no una URL escrita a mano) tienen que abrir la edición. */
+    public function test_work_edit_links_from_the_list_open(): void
+    {
+        $work = Work::create(['slug' => 'mural-de-prueba', 'title' => ['es' => 'Mural de prueba'], 'is_published' => true]);
+
+        $html = $this->get('/admin/obras')->assertOk()->getContent();
+        $this->assertStringContainsString("/admin/obras/{$work->id}/edit", $html);
+        $this->assertStringNotContainsString('/admin/obras/mural-de-prueba/edit', $html);
+        $this->get("/admin/obras/{$work->id}/edit")->assertOk()->assertSee('Mural de prueba');
+
+        // El sitio público sigue usando el slug.
+        $this->assertStringEndsWith('/obras/mural-de-prueba', $work->url('es'));
+        $this->get($work->url('es'))->assertOk();
+    }
+
     public function test_guests_cannot_enter(): void
     {
         auth()->logout();

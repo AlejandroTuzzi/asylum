@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Article;
+use App\Models\GalleryItem;
 use App\Models\Lead;
 use App\Models\Work;
 use App\Support\Settings;
@@ -40,6 +41,29 @@ class SiteTest extends TestCase
             '/pt', '/pt/obras', '/pt/murais-para-marcas', '/pt/novidades/artigo-pt', '/pt/reuniao-estrategica'] as $url) {
             $this->get($url)->assertOk();
         }
+    }
+
+    public function test_alt_texts_reach_the_public_html(): void
+    {
+        $work = Work::create([
+            'slug' => 'mural-alt', 'title' => ['es' => 'Mural Alt'], 'is_published' => true, 'cover_image' => 'works/portada.webp',
+            'cover_alt' => ['es' => 'Fachada pintada de naranja', 'pt' => 'Fachada pintada de laranja'],
+            'process_images' => [
+                ['image' => 'works/p1.webp', 'caption' => ['es' => 'Boceto'], 'alt' => ['es' => 'Boceto a lápiz sobre papel']],
+                ['image' => 'works/p2.webp', 'caption' => ['es' => 'Pared lista']],
+            ],
+            'video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            'video_title' => ['es' => 'Así pintamos la fachada'],
+        ]);
+        GalleryItem::create(['type' => 'image', 'image' => 'gallery/g1.webp', 'title' => ['es' => 'Foto'], 'alt' => ['es' => 'Mural de un tigre en una medianera']]);
+
+        $this->get($work->url('es'))->assertOk()
+            ->assertSee('alt="Fachada pintada de naranja"', false)
+            ->assertSee('alt="Boceto a lápiz sobre papel"', false)
+            ->assertSee('alt="Pared lista"', false) // sin alt propio: usa el epígrafe
+            ->assertSee('title="Así pintamos la fachada"', false);
+        $this->get($work->url('pt'))->assertOk()->assertSee('alt="Fachada pintada de laranja"', false);
+        $this->get('/galeria')->assertOk()->assertSee('alt="Mural de un tigre en una medianera"', false);
     }
 
     public function test_hidden_content_returns_404(): void

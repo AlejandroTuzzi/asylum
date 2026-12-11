@@ -1,6 +1,6 @@
 <a href="{{ $work->url() }}" class="card-work reveal group block" style="--delay: {{ ($loop->index ?? 0) % 3 * 90 }}ms">
     <div class="relative overflow-hidden rounded-3xl bg-paper-2 aspect-[4/3]">
-        <x-img :path="$work->cover_image" :alt="$work->tr('title') . ($work->client ? ' – ' . $work->client : '')"
+        <x-img :path="$work->cover_image" :alt="$work->coverAlt()"
                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                class="absolute inset-0 size-full object-cover" />
         @if ($work->service)

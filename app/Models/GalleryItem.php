@@ -22,8 +22,18 @@ class GalleryItem extends Model
         return [
             'title' => 'array',
             'caption' => 'array',
+            'alt' => 'array',
             'is_published' => 'boolean',
         ];
+    }
+
+    /**
+     * Texto alternativo (fotos) o título accesible (videos): el cargado → la descripción → el título.
+     * No se ve en pantalla: lo leen Google y los lectores de pantalla.
+     */
+    public function altText(): string
+    {
+        return $this->tr('alt') ?: ($this->tr('caption') ?: ($this->tr('title') ?: 'Asylum Murales'));
     }
 
     public function work(): BelongsTo

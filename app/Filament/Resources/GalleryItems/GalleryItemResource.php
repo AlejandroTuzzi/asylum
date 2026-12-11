@@ -81,8 +81,14 @@ class GalleryItemResource extends Resource
             ])->columnSpanFull(),
 
             Fields::translatable(fn ($l) => [
-                TextInput::make("title.{$l}")->label('Título (opcional)'),
-                TextInput::make("caption.{$l}")->label('Descripción / texto alternativo')->helperText('Ayuda al SEO de imágenes y a la accesibilidad.'),
+                TextInput::make("title.{$l}")->label('Título (opcional)')->helperText('Se ve debajo de la foto o video.'),
+                TextInput::make("caption.{$l}")->label('Epígrafe / descripción (opcional)')->helperText('Se ve en el visor, al ampliar.'),
+                TextInput::make("alt.{$l}")
+                    ->label(fn (Get $get) => $get('type') === 'video' ? 'Título del video (accesibilidad y SEO)' : 'Texto alternativo (accesibilidad y SEO)')
+                    ->placeholder(fn (Get $get) => $get('type') === 'video'
+                        ? 'Ej: Proceso del mural para Kultur Ensemble, Córdoba'
+                        : 'Ej: Mural de colores en la fachada de un bar en Córdoba')
+                    ->helperText('No se ve en pantalla: lo leen Google y las personas que usan lector de pantalla. Describí qué se ve en una frase. Si lo dejás vacío se usa el epígrafe o el título.'),
             ], 'gallery'),
 
             Toggle::make('is_published')->label('Visible en el sitio')->default(true),

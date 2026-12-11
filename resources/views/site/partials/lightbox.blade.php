@@ -14,7 +14,7 @@
                 <div class="w-full overflow-hidden rounded-2xl bg-black shadow-2xl"
                      :class="$store.lightbox.item.vertical ? 'aspect-[9/16] max-h-[82vh] max-w-[calc(82vh*9/16)]' : 'aspect-video max-w-6xl'">
                     <iframe :src="$store.lightbox.item.embed" class="size-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
-                            title="Video" loading="lazy"></iframe>
+                            :title="$store.lightbox.item.title || @js(__('Video'))" loading="lazy"></iframe>
                 </div>
             </template>
             <template x-if="$store.lightbox.item.type !== 'video'">

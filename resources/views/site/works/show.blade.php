@@ -11,7 +11,7 @@
         __('Materiales') => $work->tr('materials'),
     ]);
     $process = collect($work->process_images ?? [])->filter(fn ($p) => filled($p['image'] ?? null))->values();
-    $lightboxItems = $process->map(fn ($p) => ['src' => media_url($p['image']), 'caption' => localized($p['caption'] ?? null), 'alt' => localized($p['caption'] ?? null) ?? $work->tr('title')])->values();
+    $lightboxItems = $process->map(fn ($p) => ['src' => media_url($p['image']), 'caption' => localized($p['caption'] ?? null), 'alt' => $work->processImageAlt($p)])->values();
     $embed = \App\Support\Video::embedUrl($work->video_url);
     $vertical = $work->video_orientation === 'vertical';
 @endphp
@@ -35,7 +35,7 @@
 
         <div class="container-site">
             <div class="reveal relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-paper-2">
-                <x-img :path="$work->cover_image" :alt="$work->tr('title')" eager sizes="(min-width: 1400px) 1300px, 100vw" class="absolute inset-0 size-full object-cover" />
+                <x-img :path="$work->cover_image" :alt="$work->coverAlt()" eager sizes="(min-width: 1400px) 1300px, 100vw" class="absolute inset-0 size-full object-cover" />
             </div>
         </div>
 
@@ -83,7 +83,7 @@
                             <figure class="reveal {{ $i === 0 && $process->count() > 3 ? 'sm:col-span-2 lg:row-span-2' : '' }}" style="--delay: {{ $i % 3 * 80 }}ms">
                                 <button type="button" class="group relative block w-full overflow-hidden rounded-3xl bg-paper-2 {{ $i === 0 && $process->count() > 3 ? 'aspect-[4/3] lg:aspect-auto lg:h-full' : 'aspect-[4/3]' }}"
                                         x-on:click="$store.lightbox.show(@js($lightboxItems), {{ $i }})" aria-label="{{ __('Ampliar foto') }}">
-                                    <x-img :path="$photo['image']" :alt="localized($photo['caption'] ?? null) ?? $work->tr('title')" sizes="(min-width: 1024px) 33vw, 100vw"
+                                    <x-img :path="$photo['image']" :alt="$work->processImageAlt($photo)" sizes="(min-width: 1024px) 33vw, 100vw"
                                            class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
                                 </button>
                                 @if (localized($photo['caption'] ?? null))
@@ -101,7 +101,7 @@
             <section class="bg-ink py-16 text-paper lg:py-24">
                 <div class="container-site">
                     <div class="mx-auto overflow-hidden rounded-3xl bg-black {{ $vertical ? 'aspect-[9/16] max-w-sm' : 'aspect-video max-w-5xl' }}">
-                        <iframe src="{{ $embed }}" title="{{ $work->tr('title') }} – video" loading="lazy" class="size-full"
+                        <iframe src="{{ $embed }}" title="{{ $work->videoTitle() }}" loading="lazy" class="size-full"
                                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
                     </div>
                 </div>
